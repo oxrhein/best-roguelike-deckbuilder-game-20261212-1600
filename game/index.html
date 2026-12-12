@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rani Has 7 Nights to Pay the Rent at Kos Melati — One Deck, No Second Chances</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #fff7e8; --dim: #d8c9ae; --amber: #ffb340; --teal: #2ee6c8;
+    --red: #ff5a5a; --panel: rgba(24, 18, 38, .88); --line: rgba(255, 200, 120, .35);
+  }
+  html, body { height: 100%; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--ink);
+    background: #120e24; overflow: hidden; user-select: none;
+  }
+  #app { position: relative; width: 100vw; height: 100vh; min-height: 560px; overflow: hidden;
+    background:
+      radial-gradient(900px 420px at 50% -8%, rgba(255, 170, 60, .38), transparent 60%),
+      radial-gradient(700px 500px at 88% 110%, rgba(46, 230, 200, .20), transparent 60%),
+      linear-gradient(180deg, #241743 0%, #191233 46%, #0e0a20 100%);
+  }
+  /* Kos corridor backdrop: doors, lamps, floor */
+  .door { position: absolute; bottom: 118px; width: 92px; height: 238px; border-radius: 8px 8px 0 0;
+    background: linear-gradient(180deg, #3a2a5e, #241842); border: 2px solid rgba(255,190,110,.28);
+    box-shadow: inset 0 0 0 6px rgba(0,0,0,.18); opacity: .8; }
+  .door::after { content: attr(data-n); position: absolute; top: 12px; left: 0; right: 0; text-align: center;
+    font-size: 13px; font-weight: 800; color: var(--amber); letter-spacing: 2px; }
+  .door::before { content: ""; position: absolute; right: 10px; top: 118px; width: 9px; height: 9px;
+    border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+  .lamp { position: absolute; top: 0; width: 2px; height: 74px; background: rgba(255,210,140,.5); }
+  .lamp::after { content: ""; position: absolute; left: -13px; top: 70px; width: 28px; height: 28px;
+    border-radius: 50%; background: radial-gradient(circle, #ffe9b8, #ffb340 62%, transparent 72%);
+    box-shadow: 0 0 46px 18px rgba(255,180,70,.45); }
+  #floor { position: absolute; left: 0; right: 0; bottom: 0; height: 118px;
+    background: repeating-linear-gradient(90deg, rgba(255,190,110,.07) 0 2px, transparent 2px 92px),
+      linear-gradient(180deg, #2a1c4c, #140e2a); border-top: 2px solid rgba(255,190,110,.3); }
+  #hud { position: absolute; top: 0; left: 0; right: 0; z-index: 30; display: flex; gap: 10px;
+    align-items: center; padding: 10px 14px; background: linear-gradient(180deg, rgba(10,6,26,.92), rgba(10,6,26,.55) 78%, transparent); }
+  .pill { background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+    padding: 6px 13px; font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .pill b { color: var(--amber); }
+  .pill button { all: unset; cursor: pointer; font: inherit; color: inherit; }
+  #hpfill { display: inline-block; vertical-align: middle; width: 110px; height: 11px; margin-left: 6px;
+    border-radius: 6px; background: rgba(255,255,255,.16); overflow: hidden; }
+  #hpfill i { display: block; height: 100%; background: linear-gradient(90deg, #ff5a5a, #ffb340); }
+  #rentfill { display: inline-block; vertical-align: middle; width: 110px; height: 11px; margin-left: 6px;
+    border-radius: 6px; background: rgba(255,255,255,.16); overflow: hidden; }
+  #rentfill i { display: block; height: 100%; background: linear-gradient(90deg, #2ee6c8, #7CFC9A); }
+  #stage { position: absolute; inset: 0; z-index: 10; }
+  .screen { position: absolute; inset: 0; padding: 64px 26px 16px; display: flex; flex-direction: column; }
+  h1.title { font-size: clamp(30px, 4.6vw, 54px); line-height: 1.08; text-align: center;
+    text-shadow: 0 3px 0 #5a2d00, 0 8px 26px rgba(0,0,0,.65); max-width: 1020px; margin: 4vh auto 0; }
+  h1.title .hl { color: var(--amber); }
+  .subtitle { text-align: center; font-size: clamp(15px, 1.7vw, 20px); color: var(--dim);
+    max-width: 880px; margin: 14px auto 0; line-height: 1.45; }
+  .statrow { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: 10px 16px; text-align: center; min-width: 118px; }
+  .stat .n { font-size: 26px; font-weight: 900; color: var(--amber); }
+  .stat .l { font-size: 11px; letter-spacing: 1.4px; color: var(--dim); font-weight: 700; }
+  .bigbtn { display: block; margin: 24px auto 0; cursor: pointer; border: 0; border-radius: 999px;
+    padding: 15px 44px; font-size: 21px; font-weight: 900; color: #2a1600;
+    background: linear-gradient(180deg, #ffd27a, #ff9d2e); box-shadow: 0 8px 26px rgba(255,157,46,.45); }
+  .bigbtn:hover { filter: brightness(1.07); transform: translateY(-1px); }
+  .hint { text-align: center; color: var(--dim); font-size: 13.5px; margin-top: 13px; line-height: 1.55; }
+  .hint b { color: var(--ink); }
+  /* Combat */
+  #enemies { display: flex; gap: 26px; justify-content: center; align-items: flex-end;
+    margin-top: 2.2vh; min-height: 262px; }
+  .enemy { width: 218px; text-align: center; position: relative; transition: transform .15s; }
+  .enemy.hit { transform: translateX(7px) rotate(1.4deg); }
+  .intent { display: inline-block; background: #3d0f1e; border: 1.5px solid var(--red); color: #ffd9d9;
+    border-radius: 999px; padding: 5px 14px; font-size: 14.5px; font-weight: 800; margin-bottom: 8px;
+    box-shadow: 0 4px 16px rgba(255,90,90,.35); }
+  .intent.buff { background: #12352e; border-color: var(--teal); color: #c9fff3; box-shadow: 0 4px 16px rgba(46,230,200,.3); }
+  .face { width: 128px; height: 128px; margin: 0 auto; border-radius: 50%; font-size: 74px; line-height: 128px;
+    background: radial-gradient(circle at 38% 30%, #ffe3ae, #f0a04b 68%, #b96a1e);
+    border: 4px solid rgba(255,220,160,.85); box-shadow: 0 14px 34px rgba(0,0,0,.55); }
+  .enemy.boss .face { width: 152px; height: 152px; font-size: 90px; line-height: 152px;
+    background: radial-gradient(circle at 38% 30%, #ffd3e2, #e05a8a 68%, #8e2450); }
+  .ename { margin-top: 9px; font-size: 19px; font-weight: 900; text-shadow: 0 2px 8px #000; }
+  .ebar { width: 190px; height: 16px; margin: 6px auto 0; border-radius: 9px; overflow: hidden;
+    background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.35); position: relative; }
+  .ebar i { display: block; height: 100%; background: linear-gradient(90deg, #ff5a5a, #ff8a5a); }
+  .ebar span { position: absolute; inset: 0; font-size: 12px; font-weight: 900; line-height: 16px; }
+  .ebadges { margin-top: 5px; font-size: 13px; font-weight: 800; color: var(--teal); min-height: 17px; }
+  #midbar { display: flex; justify-content: space-between; align-items: center; margin: 4px 6px 0; }
+  #rani { display: flex; align-items: center; gap: 12px; background: var(--panel);
+    border: 1px solid var(--line); border-radius: 16px; padding: 8px 16px 8px 10px; }
+  #rani .face { width: 58px; height: 58px; font-size: 36px; line-height: 58px; margin: 0;
+    background: radial-gradient(circle at 38% 30%, #c9fff3, #2ec8a8 68%, #12755f); }
+  #rani .who { font-size: 17px; font-weight: 900; }
+  #rani .sub { font-size: 13px; color: var(--dim); font-weight: 700; }
+  #energy { display: flex; align-items: center; gap: 7px; font-weight: 900; font-size: 15px; }
+  .orb { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 16px;
+    background: radial-gradient(circle at 36% 30%, #fff3b0, #ffb340 65%, #b96a1e); color: #4a2600;
+    box-shadow: 0 0 16px rgba(255,180,70,.75); border: 2px solid #ffe3ae; }
+  .orb.off { background: rgba(255,255,255,.1); color: var(--dim); box-shadow: none; border-color: rgba(255,255,255,.25); }
+  #clock { background: #3d0f1e; border: 1.5px solid var(--red); border-radius: 12px; padding: 8px 14px;
+    font-size: 14px; font-weight: 800; color: #ffd9d9; text-align: center; }
+  #clock b { color: #fff; }
+  #log { text-align: center; min-height: 24px; font-size: 16px; font-weight: 700; color: #ffe9c4;
+    text-shadow: 0 2px 8px #000; margin-top: 2px; }
+  #hand { display: flex; gap: 12px; justify-content: center; align-items: flex-end; margin-top: auto;
+    padding-bottom: 4px; min-height: 196px; }
+  .card { width: 148px; height: 196px; border-radius: 15px; padding: 10px 11px; cursor: pointer;
+    position: relative; color: #241733; border: 3px solid rgba(255,255,255,.75);
+    box-shadow: 0 12px 26px rgba(0,0,0,.55); transition: transform .13s, filter .13s; flex: 0 0 auto; }
+  .card:hover { transform: translateY(-16px) scale(1.045); z-index: 5; }
+  .card.atk { background: linear-gradient(180deg, #ffd9c2, #ff9d6b); }
+  .card.blk { background: linear-gradient(180deg, #c9ecff, #6bb8ff); }
+  .card.trk { background: linear-gradient(180deg, #e4ffd2, #8fe388); }
+  .card.rare { border-color: #ffd94d; box-shadow: 0 0 0 2px #8a6d00, 0 12px 30px rgba(255,200,40,.5); }
+  .card.cant { filter: grayscale(.75) brightness(.72); cursor: not-allowed; }
+  .card .cost { position: absolute; top: -11px; left: -11px; width: 38px; height: 38px; border-radius: 50%;
+    background: radial-gradient(circle at 36% 30%, #fff3b0, #ffb340 65%, #b96a1e); border: 2.5px solid #fff;
+    display: grid; place-items: center; font-size: 19px; font-weight: 900; color: #4a2600; }
+  .card .icon { font-size: 44px; text-align: center; line-height: 1.15; }
+  .card .cname { font-size: 16.5px; font-weight: 900; text-align: center; line-height: 1.12; min-height: 37px; }
+  .card .ctype { text-align: center; font-size: 10.5px; font-weight: 900; letter-spacing: 1.6px; opacity: .65; }
+  .card .ctext { font-size: 13.5px; font-weight: 700; text-align: center; line-height: 1.32; margin-top: 5px; }
+  .card .key { position: absolute; bottom: 6px; right: 9px; font-size: 11px; font-weight: 900; opacity: .55; }
+  #endturn { cursor: pointer; border: 0; border-radius: 999px; padding: 13px 30px; font-size: 17px;
+    font-weight: 900; color: #06231d; background: linear-gradient(180deg, #8ffce4, #2ee6c8);
+    box-shadow: 0 8px 24px rgba(46,230,200,.4); }
+  #endturn:hover { filter: brightness(1.07); }
+  .pile { text-align: center; font-size: 13px; font-weight: 800; color: var(--dim); }
+  .pile .stack { width: 54px; height: 74px; margin: 0 auto 4px; border-radius: 8px; display: grid;
+    place-items: center; font-size: 24px; font-weight: 900; color: #fff;
+    background: repeating-linear-gradient(45deg, #5a3d99 0 8px, #452c7d 8px 16px);
+    border: 2px solid rgba(255,255,255,.6); box-shadow: 4px 4px 0 rgba(0,0,0,.4); }
+  .pile.disc .stack { background: repeating-linear-gradient(45deg, #6b6b7d 0 8px, #4c4c5c 8px 16px); }
+  /* Map */
+  #mapwrap { flex: 1; position: relative; margin-top: 8px; }
+  #mapsvg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .node { position: absolute; width: 132px; margin-left: -66px; text-align: center; }
+  .node .disc { width: 74px; height: 74px; margin: 0 auto; border-radius: 50%; font-size: 37px; line-height: 74px;
+    background: radial-gradient(circle at 38% 30%, #4a3678, #2a1c4c 72%); border: 3px solid rgba(255,210,150,.5);
+    box-shadow: 0 10px 24px rgba(0,0,0,.5); }
+  .node .nlabel { margin-top: 6px; font-size: 13.5px; font-weight: 900; text-shadow: 0 2px 7px #000; line-height: 1.2; }
+  .node .nsub { font-size: 11.5px; color: var(--dim); font-weight: 700; }
+  .node.done .disc { background: radial-gradient(circle at 38% 30%, #8ffce4, #1d9e82 72%); border-color: #c9fff3; }
+  .node.now .disc { border-color: var(--amber); box-shadow: 0 0 0 5px rgba(255,179,64,.35), 0 10px 24px rgba(0,0,0,.5); }
+  .node.pick { cursor: pointer; }
+  .node.pick .disc { border-color: var(--amber); animation: pulse 1.15s ease-in-out infinite; }
+  .node.pick:hover .disc { transform: scale(1.12); }
+  .node.locked { opacity: .55; }
+  .node.boss .disc { width: 92px; height: 92px; font-size: 48px; line-height: 92px;
+    background: radial-gradient(circle at 38% 30%, #ffd3e2, #b93a6e 72%); border-color: #ffd94d; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 3px rgba(255,179,64,.55); } 50% { box-shadow: 0 0 0 11px rgba(255,179,64,.12); } }
+  .maptitle { text-align: center; font-size: clamp(24px, 3.2vw, 38px); font-weight: 900;
+    text-shadow: 0 3px 0 #3a1c5e, 0 8px 24px rgba(0,0,0,.6); }
+  .mapsub { text-align: center; color: var(--dim); font-size: 15.5px; font-weight: 700; margin-top: 5px; }
+  /* Choice / reward / end panels */
+  .panel { background: var(--panel); border: 1.5px solid var(--line); border-radius: 22px;
+    max-width: 980px; margin: 3vh auto 0; padding: 26px 34px; text-align: center;
+    box-shadow: 0 22px 54px rgba(0,0,0,.55); }
+  .panel h2 { font-size: clamp(26px, 3.4vw, 40px); line-height: 1.15; }
+  .panel p { color: var(--dim); font-size: 16.5px; line-height: 1.55; margin-top: 11px; }
+  .panel p b { color: var(--ink); }
+  .choices { display: flex; gap: 16px; justify-content: center; margin-top: 22px; flex-wrap: wrap; }
+  .choice { cursor: pointer; border: 1.5px solid var(--line); background: rgba(255,255,255,.06);
+    color: var(--ink); border-radius: 16px; padding: 16px 22px; font-size: 16px; font-weight: 800;
+    max-width: 300px; line-height: 1.4; }
+  .choice:hover { border-color: var(--amber); background: rgba(255,179,64,.14); transform: translateY(-2px); }
+  .choice small { display: block; color: var(--dim); font-weight: 700; margin-top: 5px; font-size: 13px; }
+  .rewards { display: flex; gap: 18px; justify-content: center; margin-top: 20px; }
+  .rewards .card { width: 168px; height: 222px; }
+  .rewards .card .ctext { font-size: 14.5px; }
+  #overlay { position: absolute; inset: 0; z-index: 50; background: rgba(8,5,20,.82);
+    display: grid; place-items: center; padding: 30px; }
+  #overlay .box { background: var(--panel); border: 1.5px solid var(--line); border-radius: 20px;
+    max-width: 760px; max-height: 86vh; overflow: auto; padding: 24px 30px; }
+  #overlay h2 { font-size: 26px; margin-bottom: 12px; }
+  .decklist { columns: 2; font-size: 15px; line-height: 1.75; font-weight: 700; }
+  .float { position: absolute; z-index: 60; font-size: 30px; font-weight: 900; pointer-events: none;
+    text-shadow: 0 2px 0 #000, 0 6px 18px rgba(0,0,0,.7); animation: rise 1s ease-out forwards; }
+  @keyframes rise { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-64px); } }
+  body[data-screen="map"] .door { opacity: .22; }
+  body[data-screen="combat"] .door { opacity: .45; }
+  @media (max-width: 900px) { .card { width: 112px; height: 168px; } .card .icon { font-size: 32px; }
+    .enemy { width: 160px; } .face { width: 96px; height: 96px; font-size: 56px; line-height: 96px; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="backdrop"></div>
+  <div id="floor"></div>
+  <div id="hud"></div>
+  <div id="stage"></div>
+  <div id="fx"></div>
+</div>
+<script>
+"use strict";
+/* Rani Has 7 Nights to Pay the Rent at Kos Melati — One Deck, No Second Chances
+   A roguelike deckbuilder in one file: 36 kos cards, a 7-night map of rooms,
+   enemies with telegraphed intents, and one sharp rule — every fight has a
+   6-turn debt clock. Run out of turns and the collector seizes your BEST
+   card for good. Your deck is your life savings; spend it carefully. */
+
+// ---------- seeded RNG (shareable runs via ?seed=) ----------
+const qs = new URLSearchParams(location.search);
+let seed = Number(qs.get("seed")) || (Math.floor(Math.random() * 900000) + 100000);
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0;
+  let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+  return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+let rnd = mulberry32(seed);
+const ri = (lo, hi) => lo + Math.floor(rnd() * (hi - lo + 1));
+const pick = arr => arr[Math.floor(rnd() * arr.length)];
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1));
+  [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+// ---------- the 36-card pool: 12 attack / 12 block / 12 trick ----------
+const C = (id, name, icon, type, cost, text, fx, rare) =>
+  ({ id, name, icon, type, cost, text, fx, rare: !!rare });
+const POOL = [
+  C("sapu","Sapu Lidi Strike","🧹","atk",1,"Deal <b>7</b> damage.",{dmg:7}),
+  C("sandal","Sandal Jepit Throw","🩴","atk",1,"Deal <b>6</b>. Enemy is <b>Vulnerable</b> 1 (takes +50%).",{dmg:6,vuln:1}),
+  C("galon","Galon Slam","🫙","atk",2,"Deal <b>14</b> damage. The full 19 litres.",{dmg:14}),
+  C("panci","Panci Dentang","🍳","atk",1,"Deal <b>5</b> damage <b>twice</b>.",{dmg:5,hits:2}),
+  C("kunci","Kunci Inggris","🔧","atk",1,"Deal <b>9</b> damage.",{dmg:9}),
+  C("cabai","Cabai Rawit","🌶️","atk",0,"Deal <b>3</b>. Enemy is <b>Weak</b> 1 (hits −25%).",{dmg:3,weak:1}),
+  C("shock","Token Shock","⚡","atk",2,"Deal <b>11</b>. Draw <b>1</b> card.",{dmg:11,draw:1}),
+  C("ember","Ember Air","🪣","atk",1,"Deal <b>8</b> damage. Splash zone.",{dmg:8}),
+  C("kursi","Kursi Plastik","🪑","atk",2,"Deal <b>16</b>. <b>Exhaust</b> (gone this fight).",{dmg:16,exhaust:1},1),
+  C("obeng","Obeng Karat","🪛","atk",1,"Deal <b>4</b>. Draw <b>1</b> card.",{dmg:4,draw:1}),
+  C("payung","Payung Patah","☂️","atk",1,"Deal <b>6</b>. Gain <b>4 Block</b>.",{dmg:6,block:4}),
+  C("motor","Motor Matic Ram","🛵","atk",3,"Deal <b>24</b> damage. Full throttle.",{dmg:24},1),
+  C("tutup","Tutup Panci","🛡️","blk",1,"Gain <b>8 Block</b>.",{block:8}),
+  C("kardus","Kardus Tebal","📦","blk",1,"Gain <b>7 Block</b>. Draw <b>1</b> if Block was 0.",{block:7,drawIfNoBlock:1}),
+  C("bantal","Bantal Guling","🛏️","blk",1,"Gain <b>10 Block</b>. Hug it tight.",{block:10}),
+  C("pintu","Pintu Kamar","🚪","blk",2,"Gain <b>16 Block</b>. Locked. Mostly.",{block:16}),
+  C("jashujan","Jas Hujan","🧥","blk",0,"Gain <b>4 Block</b>.",{block:4}),
+  C("helm","Helm Ojol","⛑️","blk",1,"Gain <b>9 Block</b>.",{block:9}),
+  C("tirai","Tirai Shower","🚿","blk",1,"Gain <b>6 Block</b>. Enemy <b>Weak</b> 1.",{block:6,weak:1}),
+  C("kasur","Kasur Lipat","🛋️","blk",2,"Gain <b>14 Block</b>. Heal <b>2</b>.",{block:14,heal:2},1),
+  C("emberbalik","Ember Balik","🥣","blk",1,"Gain <b>7 Block</b>. Deal <b>3</b>.",{block:7,dmg:3}),
+  C("kipas","Kipas Angin","🌀","blk",1,"Gain <b>8 Block</b>. Next turn +1 Energy.",{block:8,energyNext:1}),
+  C("triplek","Dinding Triplek","🧱","blk",1,"Gain <b>12 Block</b>. <b>Exhaust</b>.",{block:12,exhaust:1}),
+  C("sarung","Sarung Benteng","🧣","blk",2,"Gain <b>12 Block</b>. Draw <b>1</b>.",{block:12,draw:1},1),
+  C("nasikucing","Nasi Kucing","🍙","trk",1,"Heal <b>4</b>. Draw <b>1</b>. Rp3.000 of hope.",{heal:4,draw:1}),
+  C("kopi","Kopi Sachet","☕","trk",0,"Gain <b>1 Energy</b>. <b>Exhaust</b>.",{energy:1,exhaust:1}),
+  C("wifi","Wi-Fi Tetangga","📶","trk",1,"Draw <b>2</b> cards. Password: 12345678.",{draw:2}),
+  C("token","Token Listrik","🔌","trk",0,"Gain <b>2 Energy</b>. <b>Exhaust</b>. Beep beep beep.",{energy:2,exhaust:1},1),
+  C("mie","Mie Instan","🍜","trk",1,"Heal <b>6</b>. Two eggs if you're rich.",{heal:6}),
+  C("janji","Janji Manis","🤞","trk",1,"Enemy <b>Weak 2</b> and <b>Vulnerable 1</b>. \"Besok ya, Bu.\"",{weak:2,vuln:1}),
+  C("pinjam","Pinjam Dulu Seratus","💸","trk",0,"Gain <b>Rp100rb</b> rent money. Lose <b>3 HP</b>. <b>Exhaust</b>.",{money:100,self:3,exhaust:1}),
+  C("cuci","Cuci Piring","🍽️","trk",1,"Gain <b>6 Block</b>. Draw <b>1</b>.",{block:6,draw:1}),
+  C("nego","Nego Ibu Kos","🙏","trk",2,"Enemy <b>Weak 2</b>, <b>Vulnerable 2</b>.",{weak:2,vuln:2},1),
+  C("subuh","Bangun Subuh","🌅","trk",1,"Gain <b>2 Strength</b> this fight (+2 per hit).",{str:2}),
+  C("hemat","Mode Hemat","🕯️","trk",1,"Gain <b>1 Energy</b> and <b>5 Block</b>.",{energy:1,block:5}),
+  C("doa","Doa Ibu","🤲","trk",2,"Heal <b>8</b>. <b>Exhaust</b>. It works. Don't ask how.",{heal:8,exhaust:1},1),
+];
+const byId = Object.fromEntries(POOL.map(c => [c.id, c]));
+const START_DECK = ["sapu","sapu","sapu","sapu","sandal","tutup","tutup","tutup","tutup","bantal","kopi","wifi"];
+const cardPower = c => (c.fx.dmg || 0) * (c.fx.hits || 1) + (c.fx.block || 0) + (c.rare ? 9 : 0) + c.cost * 2;
+
+// ---------- enemies: the whole boarding house wants its money ----------
+const FOES = [
+  { name: "Penagih Token", icon: "🧾", hp: 30, atk: 7 },
+  { name: "Tukang Galon Marah", icon: "💧", hp: 36, atk: 8 },
+  { name: "Tetangga Berisik", icon: "📢", hp: 32, atk: 7 },
+  { name: "Satpam Galak", icon: "👮", hp: 42, atk: 9 },
+  { name: "Preman Parkir", icon: "🦺", hp: 46, atk: 10 },
+  { name: "Debt Collector", icon: "🕶️", hp: 52, atk: 11 },
+  { name: "Kucing Oren", icon: "🐈", hp: 40, atk: 8, elite: true },
+  { name: "Rentenir Pak Haji", icon: "💰", hp: 58, atk: 12, elite: true },
+];
+const BOSS = { name: "Ibu Kos Melati", icon: "👵", hp: 88, atk: 13, boss: true };
+
+// ---------- run state ----------
+const RENT = 1500; // thousand rupiah
+let S = null;
+function newRun() {
+  rnd = mulberry32(seed);
+  S = { screen: "title", night: 0, hp: 30, maxhp: 30, money: 0, deck: [...START_DECK],
+    relics: [], map: buildMap(), path: [], log: "", seized: [], wins: 0, turns: 0, best: null };
+}
+function buildMap() {
+  // 7 nights of rooms. Each column: choices; edges to the next column.
+  const cols = [
+    [{ t: "fight" }, { t: "fight" }],
+    [{ t: "fight" }, { t: "event" }],
+    [{ t: "fight" }, { t: "rest" }, { t: "event" }],
+    [{ t: "elite" }, { t: "fight" }],
+    [{ t: "event" }, { t: "fight" }, { t: "rest" }],
+    [{ t: "elite" }, { t: "rest" }],
+    [{ t: "boss" }],
+  ];
+  return cols.map((col, ci) => col.map((n, ri2) => ({ ...n, col: ci, row: ri2,
+    x: 9 + ci * 13.7, y: col.length === 1 ? 46 : 24 + ri2 * (48 / (col.length - 1 || 1)) })));
+}
+const ROOM = {
+  fight: { icon: "⚔️", label: "Collector Fight", sub: "win rent + a card" },
+  elite: { icon: "🐈", label: "Elite Trouble", sub: "harder · relic + card" },
+  rest:  { icon: "🍜", label: "Dapur Bersama", sub: "heal or trim deck" },
+  event: { icon: "🏪", label: "Warteg Bu Tini", sub: "a gamble, warm rice" },
+  boss:  { icon: "👵", label: "Ibu Kos Melati", sub: "night 7 · rent day" },
+};
+const RELICS = [
+  { id: "token", icon: "🔌", name: "Token Cadangan", text: "+1 Energy on turn 1 of every fight" },
+  { id: "galon", icon: "🫙", name: "Galon Penuh", text: "Heal 3 after every night" },
+  { id: "kipas", icon: "🌀", name: "Kipas Miyako", text: "Start each fight with 6 Block" },
+  { id: "celengan", icon: "🐷", name: "Celengan Ayam", text: "+Rp50rb after every fight won" },
+];
+
+// ---------- tiny sound ----------
+let AC = null;
+function beep(f, d = .09, type = "triangle", g = .05) {
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), v = AC.createGain();
+    o.type = type; o.frequency.value = f; v.gain.setValueAtTime(g, AC.currentTime);
+    v.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + d);
+    o.connect(v).connect(AC.destination); o.start(); o.stop(AC.currentTime + d);
+  } catch (e) { /* silent is fine */ }
+}
+
+// ---------- combat ----------
+let F = null; // fight state
+function startFight(node) {
+  const night = node.col + 1;
+  let foes;
+  if (node.t === "boss") foes = [{ ...BOSS }];
+  else if (node.t === "elite") foes = [{ ...pick(FOES.filter(f => f.elite)) }];
+  else if (night >= 3 && rnd() < .55) foes = [{ ...pick(FOES.slice(0, 6)) }, { ...pick(FOES.slice(0, 6)) }];
+  else foes = [{ ...pick(FOES.slice(0, 6)) }];
+  foes.forEach(f => { f.maxhp = f.hp = Math.round(f.hp * (0.72 + night * 0.11) * (foes.length > 1 ? .62 : 1));
+    f.block = 0; f.str = 0; f.vuln = 0; f.weak = 0; f.turn = 0; rollIntent(f); });
+  F = { node, foes, draw: shuffle([...S.deck]), hand: [], discard: [], exhaust: [],
+    energy: 3, maxEnergy: 3, block: S.relics.includes("kipas") ? 6 : 0, str: 0,
+    turn: 1, clock: 6, energyNext: 0, over: false };
+  if (S.relics.includes("token")) F.energy += 1;
+  drawCards(5);
+  S.screen = "combat";
+  S.log = node.t === "boss" ? "Night 7. Ibu Kos is at your door with the receipt book."
+    : `Night ${night} — ${foes.map(f => f.name).join(" & ")} want${foes.length > 1 ? "" : "s"} paying.`;
+  render();
+}
+function rollIntent(f) {
+  const r = rnd();
+  if (f.turn > 0 && r < .18) f.intent = { kind: "buff", str: f.boss ? 3 : 2, label: `💪 Buffing +${f.boss ? 3 : 2} Strength` };
+  else if (f.turn > 0 && r < .34) f.intent = { kind: "block", amt: 8 + f.str, label: `🛡️ Gaining ${8 + f.str} Block` };
+  else { const hits = f.boss && rnd() < .4 ? 2 : 1;
+    let amt = f.atk + f.str + ri(0, 3); if (hits === 2) amt = Math.ceil(amt * .62);
+    if (f.weak > 0) amt = Math.floor(amt * .75);
+    f.intent = { kind: "atk", amt, hits, label: `⚔️ Attacking ${amt}${hits > 1 ? " ×2" : ""}` }; }
+}
+function drawCards(n) {
+  for (let i = 0; i < n; i++) {
+    if (!F.draw.length) { if (!F.discard.length) return; F.draw = shuffle(F.discard); F.discard = []; }
+    if (F.hand.length < 9) F.hand.push(F.draw.pop());
+  }
+}
+function target() { return F.foes.find(f => f.hp > 0); }
+function hurt(f, amt) {
+  const blocked = Math.min(f.block, amt); f.block -= blocked; f.hp -= (amt - blocked);
+  return amt - blocked;
+}
+function playCard(i) {
+  if (!F || F.over || S.screen !== "combat") return;
+  const id = F.hand[i], c = byId[id];
+  if (!c || c.cost > F.energy) { beep(160, .08, "square", .03); return; }
+  F.energy -= c.cost; F.hand.splice(i, 1);
+  const fx = c.fx, foe = target(); let msg = `${c.icon} ${c.name}`;
+  if (fx.dmg && foe) { let total = 0;
+    for (let h = 0; h < (fx.hits || 1); h++) { if (foe.hp <= 0) break;
+      let d = fx.dmg + F.str; if (foe.vuln > 0) d = Math.floor(d * 1.5);
+      total += hurt(foe, d); }
+    msg += ` — ${total} damage to ${foe.name}`; foe.hit = true; setTimeout(() => { foe.hit = false; render(); }, 180);
+    beep(520, .08); }
+  if (fx.block) { if (fx.drawIfNoBlock && F.block === 0) drawCards(1); F.block += fx.block; beep(340, .07); }
+  if (fx.weak && foe) foe.weak += fx.weak;
+  if (fx.vuln && foe) foe.vuln += fx.vuln;
+  if (fx.heal) { S.hp = Math.min(S.maxhp, S.hp + fx.heal); msg += ` — healed ${fx.heal}`; }
+  if (fx.energy) F.energy += fx.energy;
+  if (fx.energyNext) F.energyNext += fx.energyNext;
+  if (fx.str) F.str += fx.str;
+  if (fx.money) { S.money += fx.money; msg += ` — +Rp${fx.money}rb`; }
+  if (fx.self) S.hp -= fx.self;
+  if (fx.draw) drawCards(fx.draw);
+  (fx.exhaust ? F.exhaust : F.discard).push(id);
+  S.log = msg + ".";
+  if (S.hp <= 0) return loseRun("The borrowed hundred finished what the collectors started.");
+  if (F.foes.every(f => f.hp <= 0)) return winFight();
+  render();
+}
+function endTurn() {
+  if (!F || F.over || S.screen !== "combat") return;
+  F.discard.push(...F.hand); F.hand = [];
+  let hits = [];
+  for (const f of F.foes) {
+    if (f.hp <= 0) continue;
+    const it = f.intent;
+    if (it.kind === "atk") for (let h = 0; h < it.hits; h++) {
+      const blocked = Math.min(F.block, it.amt); F.block -= blocked;
+      const through = it.amt - blocked; S.hp -= through;
+      hits.push(`${f.name} hits ${it.amt}${blocked ? ` (${blocked} blocked)` : ""}`);
+    }
+    else if (it.kind === "buff") { f.str += it.str; hits.push(`${f.name} grows stronger (+${it.str} Strength)`); }
+    else { f.block += it.amt; hits.push(`${f.name} hides behind ${it.amt} Block`); }
+    if (f.vuln > 0) f.vuln--; if (f.weak > 0) f.weak--; f.turn++; rollIntent(f);
+  }
+  beep(200, .12, "sawtooth", .035);
+  if (S.hp <= 0) return loseRun("Knocked flat in your own doorway, receipt book still open.");
+  F.clock--; S.turns++;
+  if (F.clock <= 0) return seizeBestCard();
+  F.turn++; F.block = 0; F.energy = F.maxEnergy + F.energyNext; F.energyNext = 0;
+  drawCards(5);
+  S.log = hits.join(" · ") + `. Turn ${F.turn} — debt clock: ${F.clock} turn${F.clock === 1 ? "" : "s"} left.`;
+  render();
+}
+function seizeBestCard() {
+  // The sharp rule: out of turns = the collector takes your best card, forever.
+  F.over = true;
+  const sorted = [...S.deck].sort((a, b) => cardPower(byId[b]) - cardPower(byId[a]));
+  const taken = sorted[0];
+  S.deck.splice(S.deck.indexOf(taken), 1); S.seized.push(taken);
+  S.screen = "seized"; S.seizedCard = taken;
+  beep(140, .3, "sawtooth", .05);
+  render();
+}
+function winFight() {
+  F.over = true; S.wins++;
+  const node = F.node, night = node.col + 1;
+  let pay = node.t === "boss" ? 0 : ri(16, 24) * 10 + night * 20;
+  if (node.t === "elite") pay += 120;
+  if (S.relics.includes("celengan") && node.t !== "boss") pay += 50;
+  S.money += pay; S.lastPay = pay;
+  if (S.relics.includes("galon")) S.hp = Math.min(S.maxhp, S.hp + 3);
+  if (node.t === "boss") return finishRun();
+  const pool = POOL.filter(c => c.id !== "sapu" && c.id !== "tutup");
+  S.rewardChoices = shuffle([...pool]).slice(0, 3).map(c => c.id);
+  S.rewardRelic = node.t === "elite"
+    ? (RELICS.find(r => !S.relics.includes(r.id)) || null) : null;
+  if (S.rewardRelic) S.relics.push(S.rewardRelic.id);
+  S.screen = "reward"; beep(784, .16); setTimeout(() => beep(1046, .2), 130);
+  render();
+}
+function finishRun() {
+  S.screen = S.money >= RENT ? "win" : "short";
+  render();
+}
+function loseRun(why) { S.screen = "lose"; S.loseWhy = why; beep(110, .4, "sawtooth", .05); render(); }
+function afterNight() {
+  S.night++;
+  if (S.night >= 7) return finishRun();
+  S.screen = "map"; render();
+}
+
+// ---------- rendering ----------
+const $ = s => document.querySelector(s);
+const rp = n => "Rp" + n.toLocaleString("id-ID") + "rb";
+function backdrop() {
+  let h = "";
+  for (let i = 0; i < 7; i++) h += `<div class="door" data-n="KAMAR ${i + 1}" style="left:${3 + i * 14.2}%"></div>`;
+  for (let i = 0; i < 5; i++) h += `<div class="lamp" style="left:${12 + i * 19}%"></div>`;
+  $("#backdrop").innerHTML = h;
+}
+function hud() {
+  const deckN = F && S.screen === "combat" ? F.draw.length : S.deck.length;
+  $("#hud").innerHTML = `
+    <span class="pill">👩 Rani · ❤️ <b>${Math.max(0, S.hp)}/${S.maxhp}</b>
+      <span id="hpfill"><i style="width:${Math.max(0, S.hp / S.maxhp * 100)}%"></i></span></span>
+    <span class="pill">🌙 Night <b>${Math.min(7, S.night + 1)}/7</b></span>
+    <span class="pill">🧾 Rent <b>${rp(Math.min(S.money, RENT))} / ${rp(RENT)}</b>
+      <span id="rentfill"><i style="width:${Math.min(100, S.money / RENT * 100)}%"></i></span></span>
+    <span class="pill"><button data-act="deck">🂠 Deck <b>${S.deck.length}</b> cards</button></span>
+    ${S.relics.length ? `<span class="pill">${S.relics.map(id =>
+      RELICS.find(r => r.id === id).icon).join(" ")} relics</span>` : ""}
+    <span class="pill" style="margin-left:auto">seed <b>${seed}</b></span>`;
+}
+function cardHTML(id, i, playable) {
+  const c = byId[id];
+  return `<div class="card ${c.type}${c.rare ? " rare" : ""}${playable ? "" : " cant"}"
+      ${i !== null ? `data-act="play" data-i="${i}"` : ""}>
+    <div class="cost">${c.cost}</div><div class="icon">${c.icon}</div>
+    <div class="cname">${c.name}</div>
+    <div class="ctype">${c.type === "atk" ? "ATTACK" : c.type === "blk" ? "BLOCK" : "TRICK"}${c.rare ? " · RARE" : ""}</div>
+    <div class="ctext">${c.text}</div>
+    ${i !== null ? `<div class="key">${i + 1}</div>` : ""}</div>`;
+}
+function titleScreen() {
+  return `<div class="screen">
+    <h1 class="title">Rani Has <span class="hl">7 Nights</span> to Pay the Rent at
+      <span class="hl">Kos Melati</span><br>— One Deck, No Second Chances</h1>
+    <p class="subtitle">Rent day is coming and every collector in the boarding house knows your room number.
+      Fight through <b>7 nights of rooms</b> with a deck of brooms, buckets and borrowed Wi-Fi.
+      Win and your deck grows. Stall past the <b>6-turn debt clock</b> and they seize your
+      <b>best card forever</b>.</p>
+    <div class="statrow">
+      <div class="stat"><div class="n">12 → 36</div><div class="l">DECK · CARD POOL</div></div>
+      <div class="stat"><div class="n">7</div><div class="l">NIGHTS · ROOMS</div></div>
+      <div class="stat"><div class="n">30 HP</div><div class="l">ONE RANI</div></div>
+      <div class="stat"><div class="n">3 ⚡</div><div class="l">ENERGY / TURN</div></div>
+      <div class="stat"><div class="n">${rp(RENT)}</div><div class="l">RENT DUE</div></div>
+    </div>
+    <button class="bigbtn" data-act="start">🌙 Start Night 1</button>
+    <p class="hint"><b>Click</b> a card or press <b>1–9</b> to play it · <b>Space</b> ends the turn ·
+      enemies show their <b>intent</b> before they move · <b>R</b> restarts instantly<br>
+      Share this exact run: add <b>?seed=${seed}</b> to the address. Same seed, same collectors.</p>
+  </div>`;
+}
+function mapScreen() {
+  const cur = S.night; // next column to pick
+  let lines = "";
+  for (let c = 0; c < 6; c++) for (const a of S.map[c]) for (const b of S.map[c + 1]) {
+    const walked = S.path[c] === a.row && S.path[c + 1] === b.row;
+    lines += `<line x1="${a.x}%" y1="${a.y + 6}%" x2="${b.x}%" y2="${b.y + 6}%"
+      stroke="${walked ? "#2ee6c8" : "rgba(255,210,150,.4)"}" stroke-width="${walked ? 5 : 2.5}"
+      stroke-dasharray="${walked ? "" : "7 7"}" stroke-linecap="round"/>`;
+  }
+  const nodes = S.map.flat().map(n => {
+    const r = ROOM[n.t];
+    const walked = n.col < cur && S.path[n.col] === n.row;
+    const cls = walked ? "done" : n.col < cur ? "locked" : n.col === cur ? "pick now" : "locked";
+    return `<div class="node ${cls}${n.t === "boss" ? " boss" : ""}" style="left:${n.x}%;top:${n.y}%"
+        ${n.col === cur ? `data-act="room" data-col="${n.col}" data-row="${n.row}"` : ""}>
+      <div class="disc">${walked ? "✓" : r.icon}</div>
+      <div class="nlabel">Night ${n.col + 1} · ${r.label}</div><div class="nsub">${r.sub}</div></div>`;
+  }).join("");
+  return `<div class="screen">
+    <div class="maptitle">🗺️ Map of Kos Melati — 7 Nights to Rent Day</div>
+    <div class="mapsub">Pick tonight's room. Every fight pays rent money and grows your deck;
+      the corridor ends at Ibu Kos on night 7. Rent so far: <b>${rp(S.money)} / ${rp(RENT)}</b>.</div>
+    <div id="mapwrap"><svg id="mapsvg">${lines}</svg>${nodes}</div>
+  </div>`;
+}
+function combatScreen() {
+  const foes = F.foes.map(f => `<div class="enemy${f.boss ? " boss" : ""}${f.hit ? " hit" : ""}">
+      <div class="intent ${f.intent.kind === "atk" ? "" : "buff"}">${f.hp > 0 ? f.intent.label : "💸 Paid off!"}</div>
+      <div class="face">${f.hp > 0 ? f.icon : "💨"}</div>
+      <div class="ename">${f.name}</div>
+      <div class="ebar"><i style="width:${Math.max(0, f.hp / f.maxhp * 100)}%"></i>
+        <span>❤️ ${Math.max(0, f.hp)}/${f.maxhp}</span></div>
+      <div class="ebadges">${f.block ? `🛡️ ${f.block} Block ` : ""}${f.str ? `💪 +${f.str} Str ` : ""}
+        ${f.vuln ? `🎯 Vulnerable ${f.vuln} ` : ""}${f.weak ? `🥴 Weak ${f.weak}` : ""}</div>
+    </div>`).join("");
+  const orbs = Array.from({ length: Math.max(3, F.energy) }, (_, i) =>
+    `<span class="orb${i < F.energy ? "" : " off"}">⚡</span>`).join("");
+  return `<div class="screen">
+    <div id="enemies">${foes}</div>
+    <div id="log">${S.log}</div>
+    <div id="midbar">
+      <div id="rani"><div class="face">👩</div><div>
+        <div class="who">Rani · ❤️ ${Math.max(0, S.hp)}/${S.maxhp}${F.block ? ` · 🛡️ ${F.block} Block` : ""}${F.str ? ` · 💪 +${F.str}` : ""}</div>
+        <div class="sub">Night ${F.node.col + 1} of 7 · turn ${F.turn} · deck ${S.deck.length} cards</div></div></div>
+      <div id="clock">⏳ DEBT CLOCK<br><b>${F.clock} turn${F.clock === 1 ? "" : "s"}</b> — then they seize your BEST card</div>
+      <div id="energy">ENERGY ${orbs} <b>${F.energy}/${F.maxEnergy}</b></div>
+    </div>
+    <div id="hand">
+      <div class="pile"><div class="stack">${F.draw.length}</div>DECK</div>
+      ${F.hand.map((id, i) => cardHTML(id, i, byId[id].cost <= F.energy)).join("")}
+      <div style="display:flex;flex-direction:column;gap:12px;align-items:center">
+        <button id="endturn" data-act="end">End Turn ⏭️</button>
+        <div class="pile disc"><div class="stack">${F.discard.length}</div>DISCARD</div>
+      </div>
+    </div>
+  </div>`;
+}
+function rewardScreen() {
+  return `<div class="screen"><div class="panel">
+    <h2>💸 Night ${S.night + 1} survived — +${rp(S.lastPay)} toward rent</h2>
+    <p>Rent jar: <b>${rp(S.money)} / ${rp(RENT)}</b>.
+      ${S.rewardRelic ? `Elite relic claimed: <b>${S.rewardRelic.icon} ${S.rewardRelic.name}</b> — ${S.rewardRelic.text}.` : ""}
+      Take <b>one card</b> into your deck (${S.deck.length} cards now), or skip it and rest.</p>
+    <div class="rewards">${S.rewardChoices.map((id, i) =>
+      `<div data-act="reward" data-i="${i}">${cardHTML(id, null, true)}</div>`).join("")}</div>
+    <div class="choices"><button class="choice" data-act="skipreward">🍜 Skip the card, eat instead
+      <small>heal 4 HP · deck stays lean</small></button></div>
+  </div></div>`;
+}
+function seizedScreen() {
+  const c = byId[S.seizedCard];
+  return `<div class="screen"><div class="panel">
+    <h2>⏳ Six turns gone. The debt clock wins.</h2>
+    <p>They don't take your life, Rani. They take something worse — your
+      <b>best card, seized forever</b>. Your deck shrinks to <b>${S.deck.length} cards</b>
+      and the night is spent. Fight faster tomorrow.</p>
+    <div class="rewards"><div style="filter:grayscale(.85)">${cardHTML(c.id, null, false)}</div></div>
+    <button class="bigbtn" data-act="nextnight">🌙 Face Night ${S.night + 2}</button>
+  </div></div>`;
+}
+function choiceScreen() {
+  const ev = S.event;
+  return `<div class="screen"><div class="panel">
+    <h2>${ev.icon} ${ev.title}</h2><p>${ev.text}</p>
+    <div class="choices">${ev.options.map((o, i) =>
+      `<button class="choice" data-act="choice" data-i="${i}">${o.label}<small>${o.sub}</small></button>`).join("")}</div>
+  </div></div>`;
+}
+function endScreen(win) {
+  const best = [...S.deck].sort((a, b) => cardPower(byId[b]) - cardPower(byId[a]))[0];
+  return `<div class="screen"><div class="panel">
+    <h2>${win ? "🧾 RENT PAID. Kamar 7 is yours for another month."
+      : S.screen === "short" ? "👵 Ibu Kos counts the envelope twice. It's short."
+      : "💀 The receipt book closes on Rani."}</h2>
+    <p>${win ? `Seven nights, ${S.wins} fights won, ${rp(S.money)} handed over with a smile.
+        Ibu Kos even returns your deposit smile. <b>You win.</b>`
+      : S.screen === "short" ? `You beat the corridor but only raised <b>${rp(S.money)} of ${rp(RENT)}</b>.
+        Next run: fight more, rest less. The deck remembers.`
+      : `${S.loseWhy} Night ${S.night + 1} of 7 · rent raised ${rp(S.money)} / ${rp(RENT)}.`}</p>
+    <div class="statrow">
+      <div class="stat"><div class="n">${S.wins}</div><div class="l">FIGHTS WON</div></div>
+      <div class="stat"><div class="n">${S.deck.length}</div><div class="l">CARDS LEFT</div></div>
+      <div class="stat"><div class="n">${S.seized.length}</div><div class="l">CARDS SEIZED</div></div>
+      <div class="stat"><div class="n">${best ? byId[best].icon : "—"}</div>
+        <div class="l">BEST CARD${best ? " · " + byId[best].name.toUpperCase() : ""}</div></div>
+    </div>
+    <button class="bigbtn" data-act="restart">↻ New Run (seed ${seed + 1})</button>
+    <p class="hint">Press <b>R</b> for an instant restart · share this run with <b>?seed=${seed}</b></p>
+  </div></div>`;
+}
+function render() {
+  document.body.dataset.screen = S.screen;
+  hud();
+  const st = $("#stage");
+  if (S.screen === "title") st.innerHTML = titleScreen();
+  else if (S.screen === "map") st.innerHTML = mapScreen();
+  else if (S.screen === "combat") st.innerHTML = combatScreen();
+  else if (S.screen === "reward") st.innerHTML = rewardScreen();
+  else if (S.screen === "seized") st.innerHTML = seizedScreen();
+  else if (S.screen === "choice") st.innerHTML = choiceScreen();
+  else st.innerHTML = endScreen(S.screen === "win");
+}
+
+// ---------- rooms: rest & event ----------
+function enterRoom(node) {
+  S.path[node.col] = node.row;
+  if (node.t === "fight" || node.t === "elite" || node.t === "boss") return startFight(node);
+  if (node.t === "rest") {
+    const worst = [...S.deck].sort((a, b) => cardPower(byId[a]) - cardPower(byId[b]))[0];
+    S.event = { icon: "🍜", title: `Night ${node.col + 1} — Dapur Bersama`,
+      text: "The shared kitchen at midnight. Someone left the rice cooker on. " +
+        "No collectors here — just steam, sambal, and a choice.",
+      options: [
+        { label: "🍲 Eat properly (+9 HP)", sub: `HP ${S.hp} → ${Math.min(S.maxhp, S.hp + 9)}`,
+          fn: () => { S.hp = Math.min(S.maxhp, S.hp + 9); } },
+        { label: `✂️ Trim the deck (remove ${byId[worst].name})`,
+          sub: "a lean deck draws its best cards more often",
+          fn: () => { S.deck.splice(S.deck.indexOf(worst), 1); } },
+        { label: "💰 Sell old textbooks (+Rp180rb)", sub: "rent money now, no healing",
+          fn: () => { S.money += 180; } },
+      ] };
+  } else {
+    const evs = [
+      { icon: "🏪", title: "Warteg Bu Tini",
+        text: "Bu Tini slides you a plate. \"Bayar nanti aja, Nak.\" The orek tempe is " +
+          "legendary. So is her memory for debts.",
+        options: [
+          { label: "🍛 Eat on credit (+7 HP)", sub: "she writes it in the book",
+            fn: () => { S.hp = Math.min(S.maxhp, S.hp + 7); } },
+          { label: "🧹 Wash dishes for her (+Rp150rb)", sub: "honest work, wet sleeves",
+            fn: () => { S.money += 150; } },
+        ] },
+      { icon: "🎲", title: "Arisan Ibu-Ibu",
+        text: "The neighbourhood savings circle is one name short tonight. " +
+          "Put in Rp100rb of HP-adjacent courage, maybe walk out with the pot.",
+        options: [
+          { label: "🎟️ Join the draw", sub: "50%: +Rp320rb · 50%: lose 4 HP to embarrassment",
+            fn: () => { if (rnd() < .5) S.money += 320; else S.hp -= 4; } },
+          { label: "🚶 Just watch (+3 HP)", sub: "the gossip alone is restorative",
+            fn: () => { S.hp = Math.min(S.maxhp, S.hp + 3); } },
+        ] },
+      { icon: "📦", title: "Paket Nyasar",
+        text: "A package for Kamar 3, who moved out in March. Inside: something " +
+          "card-shaped and suspiciously useful.",
+        options: [
+          { label: "🎴 Keep the mystery card", sub: "add a random rare card to your deck",
+            fn: () => { S.deck.push(pick(POOL.filter(c => c.rare)).id); } },
+          { label: "↩️ Return it (+Rp120rb reward)", sub: "Kamar 3's cousin pays a finder's fee",
+            fn: () => { S.money += 120; } },
+        ] },
+    ];
+    S.event = pick(evs);
+    S.event.title = `Night ${node.col + 1} — ` + S.event.title;
+  }
+  S.screen = "choice"; render();
+}
+
+// ---------- input ----------
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]");
+  const old = $("#overlay"); if (old && !el) { old.remove(); return; }
+  if (!el) return;
+  const act = el.dataset.act;
+  if (act === "start") { S.screen = "map"; beep(660, .1); render(); }
+  else if (act === "room") enterRoom(S.map[+el.dataset.col][+el.dataset.row]);
+  else if (act === "play") playCard(+el.dataset.i);
+  else if (act === "end") endTurn();
+  else if (act === "reward") { S.deck.push(S.rewardChoices[+el.dataset.i]); beep(880, .12); afterNight(); }
+  else if (act === "skipreward") { S.hp = Math.min(S.maxhp, S.hp + 4); afterNight(); }
+  else if (act === "nextnight") afterNight();
+  else if (act === "choice") { S.event.options[+el.dataset.i].fn();
+    if (S.hp <= 0) loseRun("Embarrassment, at the arisan, in front of everyone."); else afterNight(); }
+  else if (act === "restart") { seed += 1; history.replaceState(null, "", "?seed=" + seed); newRun(); render(); }
+  else if (act === "deck") showDeck();
+});
+function showDeck() {
+  const counts = {};
+  S.deck.forEach(id => counts[id] = (counts[id] || 0) + 1);
+  const rows = Object.entries(counts).sort((a, b) => cardPower(byId[b[0]]) - cardPower(byId[a[0]]))
+    .map(([id, n]) => `${byId[id].icon} ${byId[id].name} ×${n} <span style="opacity:.6">(${byId[id].cost}⚡)</span>`).join("<br>");
+  const ov = document.createElement("div"); ov.id = "overlay";
+  ov.innerHTML = `<div class="box"><h2>🂠 Rani's deck — ${S.deck.length} cards</h2>
+    <div class="decklist">${rows}</div>
+    <p style="margin-top:14px;color:var(--dim)">Best card is seized if a fight runs past 6 turns.
+    Click anywhere to close.</p></div>`;
+  ov.addEventListener("click", () => ov.remove());
+  document.body.appendChild(ov);
+}
+document.addEventListener("keydown", e => {
+  if (e.key === "r" || e.key === "R") { seed += 1; newRun(); render(); return; }
+  if (S.screen === "title" && (e.key === "Enter" || e.key === " ")) { S.screen = "map"; render(); return; }
+  if (S.screen !== "combat") return;
+  if (e.key === " " || e.key === "e" || e.key === "E") { e.preventDefault(); endTurn(); }
+  const n = Number(e.key);
+  if (n >= 1 && n <= 9) playCard(n - 1);
+});
+
+// ---------- screenshot staging (?shot=title|combat|map|win) ----------
+function stageShot(kind) {
+  newRun();
+  if (kind === "title") { render(); return; }
+  if (kind === "map") {
+    S.night = 3; S.path = [0, 0, 0]; S.hp = 21; S.money = 720;
+    S.deck.push("galon", "panci", "kasur", "wifi"); S.relics = ["token"];
+    S.screen = "map"; render(); return;
+  }
+  if (kind === "win") {
+    S.night = 7; S.hp = 14; S.money = 1680; S.wins = 6; S.seized = ["kursi"];
+    S.deck.push("motor", "galon", "nego", "kasur", "panci"); S.relics = ["token", "celengan"];
+    S.screen = "win"; render(); return;
+  }
+  // combat: night 3, two collectors, a hand worth photographing
+  S.night = 2; S.path = [0, 1]; S.hp = 22; S.money = 540; S.relics = ["token"];
+  S.deck.push("galon", "panci", "kasur", "sandal", "hemat");
+  startFight({ t: "fight", col: 2, row: 0 });
+  F.foes = [
+    { name: "Debt Collector", icon: "🕶️", hp: 31, maxhp: 44, atk: 11, block: 0, str: 2, vuln: 1, weak: 0, turn: 2,
+      intent: { kind: "atk", amt: 13, hits: 1, label: "⚔️ Attacking 13" } },
+    { name: "Satpam Galak", icon: "👮", hp: 26, maxhp: 38, atk: 9, block: 8, str: 0, vuln: 0, weak: 1, turn: 2,
+      intent: { kind: "buff", str: 2, label: "💪 Buffing +2 Strength" } },
+  ];
+  F.hand = ["galon", "sandal", "tutup", "wifi", "kopi"];
+  F.draw = shuffle(S.deck.slice(0, 9)); F.discard = ["sapu", "tutup", "bantal", "sapu"];
+  F.energy = 3; F.block = 9; F.turn = 3; F.clock = 4;
+  S.log = "Turn 3 — Debt Collector is Vulnerable 🎯. Galon Slam lands for 21. Debt clock: 4 turns.";
+  render();
+}
+backdrop();
+const shot = qs.get("shot");
+if (shot) stageShot(shot); else { newRun(); render(); }
+</script>
+</body>
+</html>
